@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TuTour — Bogotá con confianza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep:   #0E2B1A;
+    --green-mid:    #1A4D2E;
+    --green-bright: #2E7D52;
+    --green-light:  #C8E6D4;
+    --amber:        #D4860A;
+    --amber-light:  #FDF0D5;
+    --amber-bright: #F5A623;
+    --brick:        #B94A26;
+    --cream:        #F6F1E8;
+    --off-white:    #FAFAF7;
+    --dark:         #0C1A12;
+    --text-main:    #1A2E1F;
+    --text-muted:   #5A7060;
+    --border:       rgba(14,43,26,0.12);
+    --radius-sm:    6px;
+    --radius-md:    12px;
+    --radius-lg:    20px;
+    --radius-pill:  999px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    background: rgba(246,241,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--green-deep);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green-deep); }
+  .btn-nav {
+    background: var(--green-deep);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: background .2s;
+    text-decoration: none;
+  }
+  .btn-nav:hover { background: var(--green-bright); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    background: var(--green-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(46,125,82,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,134,10,0.15);
+    border: 1px solid rgba(212,134,10,0.4);
+    color: var(--amber-bright);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: var(--radius-pill);
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: ''; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--amber-bright);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 300;
+    color: var(--amber-bright);
+  }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber);
+    color: #fff; border: none;
+    padding: 15px 32px;
+    border-radius: var(--radius-pill);
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--amber-bright); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 15px 32px;
+    border-radius: var(--radius-pill);
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .phone-frame {
+    width: 280px;
+    background: #0A1F10;
+    border-radius: 36px;
+    border: 2px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .phone-notch {
+    width: 100px; height: 28px;
+    background: #0A1F10;
+    margin: 0 auto;
+    border-radius: 0 0 16px 16px;
+    position: relative; z-index: 2;
+  }
+  .phone-screen {
+    background: #0F2A18;
+    padding: 12px;
+    min-height: 500px;
+  }
+  .app-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .app-logo { font-family: 'Fraunces', serif; font-size: 18px; color: #fff; font-weight: 700; }
+  .app-logo span { color: #F5A623; }
+  .app-bell {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: rgba(255,255,255,0.6);
+  }
+  .app-greeting { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .app-title { font-size: 15px; color: #fff; font-weight: 500; margin-bottom: 16px; }
+  .search-bar {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; color: rgba(255,255,255,0.4);
+    margin-bottom: 10px;
+  }
+  .feature-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip {
+    font-size: 11px; padding: 5px 12px; border-radius: 20px;
+    font-weight: 500; white-space: nowrap;
+  }
+  .chip-green { background: rgba(46,125,82,0.3); color: #7dd4a0; }
+  .chip-amber { background: rgba(212,134,10,0.3); color: #F5A623; }
+  .chip-blue  { background: rgba(30,90,160,0.3); color: #7ab8f5; }
+  .mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .mini-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .mini-card-icon { font-size: 18px; margin-bottom: 6px; }
+  .mini-card-title { font-size: 10px; color: rgba(255,255,255,0.7); font-weight: 500; margin-bottom: 2px; }
+  .mini-card-sub { font-size: 9px; color: rgba(255,255,255,0.35); }
+  .alert-bar {
+    background: rgba(185,74,38,0.2);
+    border: 1px solid rgba(185,74,38,0.4);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px; color: #f4a08a;
+  }
+  .alert-dot { width: 6px; height: 6px; border-radius: 50%; background: #f4a08a; flex-shrink: 0; }
+  .panic-btn {
+    width: 100%; margin-top: 12px;
+    background: rgba(185,74,38,0.9);
+    border: none; border-radius: 10px;
+    padding: 12px; color: #fff;
+    font-size: 11px; font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .panic-icon { font-size: 14px; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--amber);
+    display: flex; justify-content: center;
+    gap: 0;
+    overflow: hidden;
+  }
+  .stat-item {
+    flex: 1; text-align: center;
+    padding: 28px 20px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 38px; font-weight: 700;
+    color: #fff; line-height: 1;
+    display: block; margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.75); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 5%; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--green-bright);
+    border: 1px solid rgba(46,125,82,0.3);
+    background: rgba(46,125,82,0.08);
+    padding: 5px 14px; border-radius: var(--radius-pill);
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -1px; color: var(--green-deep);
+    margin-bottom: 20px;
+  }
+  h2 em { font-style: italic; font-weight: 300; color: var(--amber); }
+
+  /* ── PROBLEM ── */
+  .problem-section {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 80px;
+  }
+  .problem-desc {
+    font-size: 17px; color: var(--text-muted);
+    margin-bottom: 36px; line-height: 1.8;
+  }
+  .pain-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+  .pain-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .pain-icon.red   { background: #FDE8E3; }
+  .pain-icon.amber { background: var(--amber-light); }
+  .pain-icon.blue  { background: #E4EEF9; }
+  .pain-text strong { display: block; font-size: 14px; font-weight: 500; margin-bottom: 2px; color: var(--text-main); }
+  .pain-text span   { font-size: 13px; color: var(--text-muted); }
+  .problem-quote {
+    background: var(--green-deep);
+    border-radius: var(--radius-lg);
+    padding: 48px 44px;
+    color: #fff;
+  }
+  .quote-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 80px; line-height: 0.6;
+    color: var(--amber);
+    display: block; margin-bottom: 24px;
+  }
+  .quote-text {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 300;
+    line-height: 1.5; color: rgba(255,255,255,0.9);
+    margin-bottom: 28px;
+  }
+  .quote-source { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  /* ── FEATURES ── */
+  .features-section { background: var(--off-white); }
+  .features-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: end;
+    margin-bottom: 64px;
+  }
+  .features-desc { font-size: 17px; color: var(--text-muted); line-height: 1.8; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(14,43,26,0.1);
+  }
+  .feature-card.featured {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    grid-column: span 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: center;
+  }
+  .feature-card.featured * { color: #fff; }
+  .feature-card.featured .feature-body { color: rgba(255,255,255,0.65); }
+  .feature-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--amber); margin-bottom: 20px;
+    display: block;
+  }
+  .feature-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .fi-green  { background: rgba(46,125,82,0.1); }
+  .fi-amber  { background: rgba(212,134,10,0.1); }
+  .fi-brick  { background: rgba(185,74,38,0.1); }
+  .fi-blue   { background: rgba(30,90,160,0.1); }
+  .fi-green-dark { background: rgba(255,255,255,0.12); }
+  .feature-title {
+    font-size: 18px; font-weight: 500;
+    color: var(--green-deep);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .feature-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .feature-tag {
+    display: inline-block; margin-top: 16px;
+    font-size: 11px; font-weight: 500;
+    color: var(--green-bright);
+    background: rgba(46,125,82,0.1);
+    padding: 4px 12px; border-radius: var(--radius-pill);
+  }
+  .feature-card.featured .feature-tag {
+    color: var(--amber-bright);
+    background: rgba(245,166,35,0.15);
+  }
+  .featured-visual {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .fv-row {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .fv-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .fv-green  { background: #5DCAA5; }
+  .fv-amber  { background: #F5A623; }
+  .fv-red    { background: #f4a08a; }
+  .fv-info { flex: 1; }
+  .fv-name { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 500; }
+  .fv-sub  { font-size: 11px; color: rgba(255,255,255,0.4); }
+  .fv-badge {
+    font-size: 10px; font-weight: 500; padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .fv-verified { background: rgba(93,202,165,0.2); color: #7dd4a0; }
+  .fv-pending  { background: rgba(245,166,35,0.2); color: #F5A623; }
+  .fv-alert    { background: rgba(244,160,138,0.2); color: #f4a08a; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--cream);
+    text-align: center;
+  }
+  .how-section h2 { margin-bottom: 10px; }
+  .how-sub { font-size: 17px; color: var(--text-muted); margin-bottom: 70px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 40px; left: calc(16% + 40px); right: calc(16% + 40px);
+    height: 1px;
+    border-top: 2px dashed rgba(46,125,82,0.25);
+    pointer-events: none;
+  }
+  .step { text-align: center; position: relative; }
+  .step-circle {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 24px;
+    position: relative; z-index: 1;
+    border: 2px solid var(--border);
+  }
+  .sc-green { background: var(--green-light); border-color: rgba(46,125,82,0.3); }
+  .sc-amber { background: var(--amber-light); border-color: rgba(212,134,10,0.3); }
+  .sc-cream { background: #fff; border-color: var(--border); }
+  .step-num {
+    position: absolute; top: -6px; right: -6px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green-bright);
+    color: #fff; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 17px; font-weight: 500; margin-bottom: 10px; color: var(--green-deep); }
+  .step p  { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 200px; margin: 0 auto; }
+
+  /* ── FOR WHOM ── */
+  .for-whom { background: var(--off-white); }
+  .for-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 60px; }
+  .for-card {
+    border-radius: var(--radius-lg);
+    padding: 44px 40px;
+    border: 1px solid var(--border);
+  }
+  .for-card.tourist { background: var(--green-deep); }
+  .for-card.business { background: var(--amber-light); border-color: rgba(212,134,10,0.2); }
+  .for-card.tourist * { color: #fff; }
+  .for-card.tourist .for-desc { color: rgba(255,255,255,0.65); }
+  .for-card.tourist .for-list li::before { background: rgba(255,255,255,0.4); }
+  .for-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: .6; margin-bottom: 8px; display: block;
+  }
+  .for-card.tourist .for-eyebrow { color: var(--amber-bright); opacity: 1; }
+  .for-card.business .for-eyebrow { color: var(--amber); }
+  .for-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px; font-weight: 700;
+    line-height: 1.2; margin-bottom: 14px;
+  }
+  .for-card.tourist .for-title { color: #fff; }
+  .for-desc { font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+  .for-card.business .for-desc { color: var(--text-muted); }
+  .for-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .for-list li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 400;
+  }
+  .for-list li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber-bright); flex-shrink: 0;
+  }
+  .for-card.business .for-list li::before { background: var(--amber); }
+  .for-card.business .for-list li { color: var(--text-main); }
+  .for-price {
+    margin-top: 28px;
+    font-family: 'Fraunces', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .for-price-note { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--green-deep);
+    text-align: center;
+    padding: 100px 5%;
+  }
+  .cta-section h2 { color: #fff; margin-bottom: 16px; }
+  .cta-section h2 em { color: var(--amber-bright); }
+  .cta-desc { font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 44px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .app-store-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    padding: 14px 28px; cursor: pointer;
+    transition: all .2s; text-decoration: none;
+  }
+  .app-store-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.4); }
+  .asb-icon { font-size: 24px; }
+  .asb-text { text-align: left; }
+  .asb-top { font-size: 10px; color: rgba(255,255,255,0.5); display: block; }
+  .asb-bottom { font-size: 16px; font-weight: 500; color: #fff; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 48px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700; color: #fff;
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,0.4); transition: color .2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); width: 100%; text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+
+  /* ── DIRECTORIO ── */
+  .directory-section { background: var(--cream); }
+  .dir-tabs {
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    overflow: hidden;
+    margin-bottom: 48px;
+    width: fit-content;
+  }
+  .dir-tab {
+    padding: 13px 32px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; border: none;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all .2s;
+    border-right: 1px solid var(--border);
+  }
+  .dir-tab:last-child { border-right: none; }
+  .dir-tab.active {
+    background: var(--green-deep);
+    color: #fff;
+  }
+  .dir-tab:not(.active):hover { background: var(--cream); color: var(--text-main); }
+  .dir-panel { display: none; }
+  .dir-panel.active { display: block; }
+  .dir-filters {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .dir-filter {
+    padding: 7px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 13px; font-weight: 400;
+    background: #fff; cursor: pointer;
+    color: var(--text-muted); transition: all .2s;
+  }
+  .dir-filter.active { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+  .dir-filter:not(.active):hover { border-color: var(--green-bright); color: var(--green-bright); }
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .dir-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .dir-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(14,43,26,0.09);
+  }
+  .dir-card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .dir-avatar {
+    width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700;
+  }
+  .av-green { background: var(--green-light); color: var(--green-deep); }
+  .av-amber { background: var(--amber-light); color: #7A4C00; }
+  .av-blue  { background: #DCE8F7; color: #1B4E8A; }
+  .av-pink  { background: #FCE8F0; color: #8A1B4E; }
+  .dir-card-meta { flex: 1; }
+  .dir-card-name { font-size: 15px; font-weight: 500; color: var(--text-main); margin-bottom: 3px; }
+  .dir-card-type { font-size: 12px; color: var(--text-muted); }
+  .rnt-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(46,125,82,0.1);
+    border: 1px solid rgba(46,125,82,0.25);
+    color: var(--green-bright);
+    font-size: 10px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 3px 9px; border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .dir-card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .dir-tag {
+    font-size: 11px; padding: 3px 10px; border-radius: var(--radius-pill);
+    background: var(--cream); color: var(--text-muted);
+  }
+  .dir-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .dir-stars { font-size: 12px; color: var(--amber); }
+  .dir-reviews { font-size: 11px; color: var(--text-muted); margin-left: 4px; }
+  .dir-price { font-size: 13px; font-weight: 500; color: var(--text-main); }
+  .btn-contact {
+    background: var(--green-deep);
+    color: #fff; border: none;
+    padding: 8px 18px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-contact:hover { background: var(--green-bright); }
+  .dir-featured-banner {
+    background: var(--amber-light);
+    border: 1px solid rgba(212,134,10,0.25);
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 32px; font-size: 14px; color: var(--text-main);
+  }
+  .dir-featured-icon { font-size: 20px; }
+  .dir-featured-text strong { display: block; font-weight: 500; }
+  .dir-featured-text span { font-size: 12px; color: var(--text-muted); }
+
+  /* ── MAPA ── */
+  .map-section { background: var(--off-white); }
+  .map-layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start; margin-top: 48px; }
+  #bogota-map {
+    height: 560px; border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .map-legend {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px 24px;
+  }
+  .map-legend h4 {
+    font-size: 14px; font-weight: 500; margin-bottom: 18px; color: var(--text-main);
+  }
+  .legend-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .legend-row { display: flex; align-items: center; gap: 12px; }
+  .legend-dot {
+    width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0;
+  }
+  .ld-green  { background: #2E7D52; }
+  .ld-yellow { background: #D4A50A; }
+  .ld-orange { background: #C96C10; }
+  .ld-red    { background: #C0392B; }
+  .legend-label { font-size: 13px; color: var(--text-main); font-weight: 500; }
+  .legend-sub   { font-size: 11px; color: var(--text-muted); }
+  .map-alerts { display: flex; flex-direction: column; gap: 10px; }
+  .map-alert-title { font-size: 13px; font-weight: 500; margin-bottom: 12px; color: var(--text-main); }
+  .malert {
+    background: #FFF4F2;
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .malert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .malert-text { font-size: 12px; color: var(--text-main); line-height: 1.5; }
+  .malert-time { font-size: 10px; color: var(--text-muted); display: block; margin-top: 2px; }
+  .map-tip {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-muted); line-height: 1.6;
+  }
+  .map-tip strong { color: var(--text-main); font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 60px; padding: 100px 5% 60px; }
+    .hero-visual { order: -1; }
+    .problem-section { grid-template-columns: 1fr; gap: 48px; padding: 80px 5%; }
+    .features-intro { grid-template-columns: 1fr; gap: 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .steps::before { display: none; }
+    .for-grid { grid-template-columns: 1fr; }
+    .map-layout { grid-template-columns: 1fr; }
+    #bogota-map { height: 380px; }
+    .dir-grid { grid-template-columns: 1fr; }
+    .dir-tabs { width: 100%; }
+    .dir-tab { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">Tu<span>Tour</span></div>
+  <ul class="nav-links">
+    <li><a href="#problema">El problema</a></li>
+    <li><a href="#features">Funcionalidades</a></li>
+    <li><a href="#directorio">Directorio</a></li>
+    <li><a href="#mapa">Mapa seguro</a></li>
+    <li><a href="#para-ti">Para ti</a></li>
+  </ul>
+  <a href="#cta" class="btn-nav">Descarga la app</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Bogotá · Turismo Seguro &amp; Sostenible</div>
+    <h1>Bogotá,<br/>sin <em>miedo.</em><br/>Sin perderse.</h1>
+    <p>La única plataforma que actúa como filtro de confianza para el turista. Servicios verificados, rutas seguras y asistencia en tiempo real, todo en un solo lugar.</p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn-primary">Explorar Bogotá →</a>
+      <a href="#como" class="btn-ghost">¿Cómo funciona?</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-header">
+          <div class="app-logo">Tu<span>Tour</span></div>
+          <div class="app-bell">🔔</div>
+        </div>
+        <div class="app-greeting">Buenos días, Juan 👋</div>
+        <div class="app-title">¿A dónde vas hoy?</div>
+        <div class="search-bar">🔍 Buscar lugares, guías, rutas...</div>
+        <div class="section-label">Categorías</div>
+        <div class="feature-chips">
+          <div class="chip chip-green">🏛 Cultura</div>
+          <div class="chip chip-amber">🍽 Gastronomía</div>
+          <div class="chip chip-blue">🌿 Naturaleza</div>
+        </div>
+        <div class="section-label">Destacados cerca de ti</div>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <div class="mini-card-icon">🏛</div>
+            <div class="mini-card-title">La Candelaria</div>
+            <div class="mini-card-sub">✅ Ruta verificada</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-icon">🌿</div>
+            <div class="mini-card-title">Cerros Orientales</div>
+            <div class="mini-card-sub">✅ Guía certificado</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-icon">🍽</div>
+            <div class="mini-card-title">Usaquén</div>
+            <div class="mini-card-sub">12 comercios RNT</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-icon">🎨</div>
+            <div class="mini-card-title">Zona Rosa</div>
+            <div class="mini-card-sub">✅ Zona segura</div>
+          </div>
+        </div>
+        <div class="alert-bar">
+          <div class="alert-dot"></div>
+          Alerta activa: Precaución en Av. Jiménez después de las 9pm
+        </div>
+        <button class="panic-btn">
+          <div class="panic-icon">🆘</div>
+          Botón de pánico — Línea 123
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">1.8M</span>
+    <span class="stat-label">visitantes internacionales / año</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">8.600+</span>
+    <span class="stat-label">comercios con RNT en Bogotá</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">66%</span>
+    <span class="stat-label">perciben aumento de inseguridad</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3+</span>
+    <span class="stat-label">apps que usa un turista al día</span>
+  </div>
+</div>
+
+<!-- ── PROBLEM ── -->
+<section class="problem-section" id="problema">
+  <div>
+    <span class="section-tag">El problema</span>
+    <h2>Bogotá es <em>increíble.</em><br/>Pero el turista llega perdido.</h2>
+    <p class="problem-desc">La información turística está dispersa entre blogs, TikTok, grupos de Facebook y agencias. No hay forma de saber qué es formal, qué es seguro y qué merece confianza.</p>
+    <ul class="pain-list">
+      <li class="pain-item">
+        <div class="pain-icon red">⚠️</div>
+        <div class="pain-text">
+          <strong>Percepción de inseguridad</strong>
+          <span>El 70% de los expertos del sector identifica la seguridad como el principal desafío del turismo en Bogotá.</span>
+        </div>
+      </li>
+      <li class="pain-item">
+        <div class="pain-icon amber">📱</div>
+        <div class="pain-text">
+          <strong>Información dispersa</strong>
+          <span>El turista promedio usa más de 3 apps diferentes para planear un solo viaje a Bogotá.</span>
+        </div>
+      </li>
+      <li class="pain-item">
+        <div class="pain-icon blue">🧭</div>
+        <div class="pain-text">
+          <strong>Informalidad en servicios</strong>
+          <span>Miles de operadores turísticos funcionan sin Registro Nacional de Turismo, exponiendo al visitante a estafas.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="problem-quote">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">No quiero que me estafen. No quiero meterme en una zona peligrosa. Quiero planificar con la tranquilidad de que cada lugar que elija es seguro.</p>
+    <p class="quote-source">— Juan, 27 años · Nuestro usuario central</p>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" id="features">
+  <div class="features-intro">
+    <div>
+      <span class="section-tag">Funcionalidades</span>
+      <h2>Una plataforma,<br/><em>todo</em> lo que necesitas.</h2>
+    </div>
+    <p class="features-desc">TuTour no solo muestra opciones. Garantiza que cada opción mostrada <strong>merece confianza</strong>: servicios con RNT verificado, rutas seguras respaldadas por la Alcaldía y asistencia institucional en tiempo real.</p>
+  </div>
+
+  <div class="features-grid">
+    <!-- Featured card -->
+    <div class="feature-card featured">
+      <div>
+        <span class="feature-num">01</span>
+        <div class="feature-icon-wrap fi-green-dark">🛡</div>
+        <div class="feature-title" style="font-size:24px; font-family:'Fraunces',serif;">Verificación RNT en tiempo real</div>
+        <p class="feature-body" style="font-size:15px;">Cada guía, hotel, restaurante y operador en TuTour tiene su Registro Nacional de Turismo verificado y activo. Ninguna opción informal llega a la pantalla del turista.</p>
+        <span class="feature-tag">Integrado con Cámara de Comercio de Bogotá</span>
+      </div>
+      <div class="featured-visual">
+        <div class="fv-row">
+          <div class="fv-dot fv-green"></div>
+          <div class="fv-info">
+            <div class="fv-name">Hostal Candelaria Boutique</div>
+            <div class="fv-sub">RNT #24891 · Activo desde 2021</div>
+          </div>
+          <span class="fv-badge fv-verified">✓ Verificado</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-dot fv-green"></div>
+          <div class="fv-info">
+            <div class="fv-name">Tour Graffiti La Candelaria</div>
+            <div class="fv-sub">Guía certificado · 4.9 ★ (142 reseñas)</div>
+          </div>
+          <span class="fv-badge fv-verified">✓ Verificado</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-dot fv-amber"></div>
+          <div class="fv-info">
+            <div class="fv-name">Restaurante La Macarena</div>
+            <div class="fv-sub">RNT en proceso de renovación</div>
+          </div>
+          <span class="fv-badge fv-pending">En revisión</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-dot fv-red"></div>
+          <div class="fv-info">
+            <div class="fv-name">Tour "Económico" sin registro</div>
+            <div class="fv-sub">No aparece en la plataforma</div>
+          </div>
+          <span class="fv-badge fv-alert">Bloqueado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-num">02</span>
+      <div class="feature-icon-wrap fi-brick">🚨</div>
+      <div class="feature-title">Alertas de seguridad en tiempo real</div>
+      <p class="feature-body">Zonas de riesgo actualizadas con datos del IDT y la Policía Nacional. Notificaciones push antes de que el turista llegue a una zona problemática.</p>
+      <span class="feature-tag">Integrado con Policía Nacional · 123</span>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-num">03</span>
+      <div class="feature-icon-wrap fi-green">🗺</div>
+      <div class="feature-title">Rutas inteligentes y seguras</div>
+      <p class="feature-body">Itinerarios adaptados según hora del día, nivel de seguridad de la zona y flujo de personas. Rutas ecológicas certificadas por la Secretaría de Ambiente.</p>
+      <span class="feature-tag">Con datos de la Alcaldía de Bogotá</span>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-num">04</span>
+      <div class="feature-icon-wrap fi-amber">🌱</div>
+      <div class="feature-title">Puntos de turismo sostenible</div>
+      <p class="feature-body">El turista acumula puntos por prácticas responsables con el ambiente, canjeables en comercios aliados. Un ciclo de valor entre el turista, la economía local y el planeta.</p>
+      <span class="feature-tag">Certificación Green Destinations</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section" id="como">
+  <span class="section-tag">¿Cómo funciona?</span>
+  <h2>Tres pasos para <em>explorar</em> Bogotá.</h2>
+  <p class="how-sub">Simple para el turista. Poderoso por dentro.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-circle sc-green">
+        🔍
+        <span class="step-num">1</span>
+      </div>
+      <h3>Busca y planifica</h3>
+      <p>Explora guías, rutas, restaurantes y hoteles. Todo verificado con RNT activo antes de aparecer en tu pantalla.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle sc-amber">
+        🗺
+        <span class="step-num">2</span>
+      </div>
+      <h3>Viaja con respaldo</h3>
+      <p>Recibe alertas de seguridad en tiempo real, accede a rutas seguras y usa el botón de pánico conectado al 123.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle sc-cream">
+        🌱
+        <span class="step-num">3</span>
+      </div>
+      <h3>Gana puntos sostenibles</h3>
+      <p>Cada acción responsable con el ambiente suma puntos canjeables en la red de comercios aliados de TuTour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOR WHOM ── -->
+<section class="for-whom" id="para-ti">
+  <span class="section-tag">¿Para quién es TuTour?</span>
+  <h2>Para turistas <em>y</em> negocios.</h2>
+  <div class="for-grid">
+    <div class="for-card tourist">
+      <span class="for-eyebrow">Para el turista</span>
+      <div class="for-title">Planifica todo,<br/>improvisa nada.</div>
+      <p class="for-desc">Si eres de los que investigan antes de viajar, TuTour es tu aliado. Información centralizada, confiable y siempre actualizada para que tu experiencia en Bogotá sea auténtica y segura.</p>
+      <ul class="for-list">
+        <li>Guías turísticos certificados y con reseñas reales</li>
+        <li>Mapa de zonas seguras actualizado en tiempo real</li>
+        <li>Botón de pánico conectado con la Policía Nacional</li>
+        <li>Itinerarios verificados por entidades distritales</li>
+        <li>Información en español e inglés</li>
+      </ul>
+    </div>
+    <div class="for-card business">
+      <span class="for-eyebrow">Para tu negocio (B2B)</span>
+      <div class="for-title">Más visibilidad.<br/>Más clientes.</div>
+      <p class="for-desc">Si tienes un RNT vigente, TuTour es tu canal de adquisición de clientes más eficiente. Conecta directamente con turistas nacionales e internacionales que buscan servicios confiables.</p>
+      <ul class="for-list">
+        <li>Suscripción mensual con visibilidad garantizada</li>
+        <li>Comisión del 10% por reservas — muy competitivo</li>
+        <li>Dashboard de estadísticas y reseñas</li>
+        <li>Chat directo con clientes potenciales</li>
+        <li>Acceso a más de 8.600 operadores en red</li>
+      </ul>
+      <div class="for-price">$120.000 COP<br/><span style="font-size:18px;">/mes</span></div>
+      <p class="for-price-note">+ 10% de comisión por reservas realizadas a través de la plataforma</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIRECTORIO ── -->
+<section class="directory-section" id="directorio">
+  <span class="section-tag">Directorio verificado</span>
+  <h2>Guías y comercios <em>de confianza.</em></h2>
+
+  <div style="margin-top:40px;">
+    <div class="dir-tabs">
+      <button class="dir-tab active" onclick="switchTab('guides',this)">🧭 Guías Turísticos</button>
+      <button class="dir-tab" onclick="switchTab('comercios',this)">🏪 Comercios con RNT</button>
+    </div>
+
+    <!-- GUÍAS -->
+    <div class="dir-panel active" id="panel-guides">
+      <div class="dir-featured-banner">
+        <span class="dir-featured-icon">⭐</span>
+        <div class="dir-featured-text">
+          <strong>Todos los guías tienen certificación oficial y RNT vigente</strong>
+          <span>Validados en tiempo real contra el Registro Nacional de Turismo · Cámara de Comercio de Bogotá</span>
+        </div>
+      </div>
+      <div class="dir-filters">
+        <button class="dir-filter active" onclick="filterDir(this)">Todos</button>
+        <button class="dir-filter" onclick="filterDir(this)">🏛 Historia &amp; Cultura</button>
+        <button class="dir-filter" onclick="filterDir(this)">🌿 Ecoturismo</button>
+        <button class="dir-filter" onclick="filterDir(this)">🍽 Gastronomía</button>
+        <button class="dir-filter" onclick="filterDir(this)">🎨 Arte &amp; Graffiti</button>
+        <button class="dir-filter" onclick="filterDir(this)">🚴 Aventura</button>
+      </div>
+      <div class="dir-grid">
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-green">CM</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Carlos Mendoza Roa</div>
+              <div class="dir-card-type">Guía Oficial · 8 años de experiencia</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #10482</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🏛 Historia</span>
+            <span class="dir-tag">🎨 Arte Urbano</span>
+            <span class="dir-tag">ES / EN</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">"Bogotá es un libro abierto. Te enseño a leerla desde La Candelaria hasta el Chorro de Quevedo, con toda su historia."</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(214 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$120.000 COP / tour</div>
+            </div>
+            <button class="btn-contact">Contactar</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-blue">LV</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Laura Villamizar</div>
+              <div class="dir-card-type">Guía Certificada · Ecoturismo</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #22917</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🌿 Cerros Orientales</span>
+            <span class="dir-tag">🦜 Naturaleza</span>
+            <span class="dir-tag">ES / EN / FR</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Especialista en los 14 senderos y humedales de Bogotá. Recorridos de interpretación ambiental certificados por la Secretaría de Ambiente.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(187 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$95.000 COP / tour</div>
+            </div>
+            <button class="btn-contact">Contactar</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-amber">JP</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Jorge Pabón Triana</div>
+              <div class="dir-card-type">Guía Gastronómico · Chef</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #33541</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🍽 Gastronomía</span>
+            <span class="dir-tag">🏘 Usaquén</span>
+            <span class="dir-tag">ES / EN</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Recorridos gastronómicos por Usaquén, La Macarena y Chapinero. Desde fritanga de barrio hasta fine dining colombiano.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★☆</span>
+              <span class="dir-reviews">(98 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$85.000 COP / tour</div>
+            </div>
+            <button class="btn-contact">Contactar</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-pink">MR</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">María Rodríguez Castro</div>
+              <div class="dir-card-type">Guía de Arte Urbano</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #41206</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🎨 Graffiti</span>
+            <span class="dir-tag">🏙 La Candelaria</span>
+            <span class="dir-tag">ES / EN / DE</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Bogotá tiene uno de los escenarios de arte urbano más importantes de Latinoamérica. Te llevo por sus murales y la historia detrás de cada uno.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(323 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$70.000 COP / tour</div>
+            </div>
+            <button class="btn-contact">Contactar</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-green">AT</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Andrés Torres Ospina</div>
+              <div class="dir-card-type">Guía de Aventura · Ciclismo</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #18773</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🚴 Cicloturismo</span>
+            <span class="dir-tag">🏔 Montaña</span>
+            <span class="dir-tag">ES / EN / PT</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Tours en bicicleta por la ciclovía, los cerros orientales y La Calera. Bicicletas incluidas. Todos los niveles bienvenidos.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(156 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$145.000 COP / tour</div>
+            </div>
+            <button class="btn-contact">Contactar</button>
+          </div>
+        </div>
+
+        <div class="dir-card" style="border:2px dashed var(--border); background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px; min-height:240px;">
+          <div style="font-size:32px;">🧭</div>
+          <div style="font-size:15px; font-weight:500; color:var(--text-main);">¿Eres guía certificado?</div>
+          <div style="font-size:13px; color:var(--text-muted); max-width:220px; line-height:1.6;">Únete a TuTour y conecta con turistas nacionales e internacionales que buscan experiencias auténticas.</div>
+          <button class="btn-contact" style="margin-top:4px;">Suscribirme →</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COMERCIOS -->
+    <div class="dir-panel" id="panel-comercios">
+      <div class="dir-featured-banner">
+        <span class="dir-featured-icon">🏪</span>
+        <div class="dir-featured-text">
+          <strong>Solo comercios con RNT activo y suscripción vigente en TuTour</strong>
+          <span>Hoteles, restaurantes y tiendas verificados · $120.000 COP/mes por visibilidad garantizada</span>
+        </div>
+      </div>
+      <div class="dir-filters">
+        <button class="dir-filter active" onclick="filterDir(this)">Todos</button>
+        <button class="dir-filter" onclick="filterDir(this)">🏨 Hoteles &amp; Hostales</button>
+        <button class="dir-filter" onclick="filterDir(this)">🍽 Restaurantes</button>
+        <button class="dir-filter" onclick="filterDir(this)">☕ Cafés</button>
+        <button class="dir-filter" onclick="filterDir(this)">🛍 Tiendas</button>
+        <button class="dir-filter" onclick="filterDir(this)">🌿 Sostenibles</button>
+      </div>
+      <div class="dir-grid">
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-blue" style="font-size:22px; font-family:'DM Sans',sans-serif;">🏨</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Hostal Candelaria Boutique</div>
+              <div class="dir-card-type">Hostal · La Candelaria</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #24891</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🏛 Centro Histórico</span>
+            <span class="dir-tag">🌿 Eco-friendly</span>
+            <span class="dir-tag">WiFi</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Hostal boutique en el corazón histórico de Bogotá. Habitaciones privadas y dormitorios. Desayuno incluido. A 5 min del Museo del Oro.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(412 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">Desde $89.000 COP / noche</div>
+            </div>
+            <button class="btn-contact">Reservar</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-amber" style="font-size:22px; font-family:'DM Sans',sans-serif;">🍽</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">La Puerta Falsa</div>
+              <div class="dir-card-type">Restaurante · Cocina tradicional</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #11203</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🇨🇴 Cocina bogotana</span>
+            <span class="dir-tag">🏛 La Candelaria</span>
+            <span class="dir-tag">Desde 1816</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">El restaurante más antiguo de Bogotá. Ajiaco santafereño, chocolate con almojábana y changua. Patrimonio gastronómico de la ciudad.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(1.847 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$25.000 – $50.000 COP</div>
+            </div>
+            <button class="btn-contact">Ver menú</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-green" style="font-size:22px; font-family:'DM Sans',sans-serif;">☕</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Café Cultor</div>
+              <div class="dir-card-type">Café de especialidad · Chapinero</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #38440</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">☕ Especialidad</span>
+            <span class="dir-tag">🌱 Fincas colombianas</span>
+            <span class="dir-tag">Catas disponibles</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Café de origen colombiano directo de pequeños caficultores. Catas guiadas, maridajes y experiencias de barismo para turistas.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(289 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">$8.000 – $35.000 COP</div>
+            </div>
+            <button class="btn-contact">Reservar cata</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-pink" style="font-size:22px; font-family:'DM Sans',sans-serif;">🛍</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Artesanías de Colombia</div>
+              <div class="dir-card-type">Tienda oficial · Usaquén</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #5019</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">🎁 Artesanías</span>
+            <span class="dir-tag">🇨🇴 Hecho en Colombia</span>
+            <span class="dir-tag">🌿 Sostenible</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Artesanías certificadas de comunidades colombianas. Mochilas wayuu, tejidos, cerámicas y joyas. Comercio justo y trazabilidad completa.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★☆</span>
+              <span class="dir-reviews">(534 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">Varios rangos</div>
+            </div>
+            <button class="btn-contact">Ver productos</button>
+          </div>
+        </div>
+
+        <div class="dir-card">
+          <div class="dir-card-header">
+            <div class="dir-avatar av-blue" style="font-size:22px; font-family:'DM Sans',sans-serif;">🏨</div>
+            <div class="dir-card-meta">
+              <div class="dir-card-name">Hotel GHL 93</div>
+              <div class="dir-card-type">Hotel 4 estrellas · Parque 93</div>
+            </div>
+            <span class="rnt-badge">✓ RNT #7831</span>
+          </div>
+          <div class="dir-card-tags">
+            <span class="dir-tag">⭐⭐⭐⭐</span>
+            <span class="dir-tag">🍽 Restaurante propio</span>
+            <span class="dir-tag">Zona Rosa</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">Hotel de lujo en el corazón de la Zona Rosa. A pasos del Parque 93, restaurantes gourmet y boutiques. Servicio de concierge turístico.</p>
+          <div class="dir-card-footer">
+            <div>
+              <span class="dir-stars">★★★★★</span>
+              <span class="dir-reviews">(876 reseñas)</span>
+              <div class="dir-price" style="margin-top:4px;">Desde $320.000 COP / noche</div>
+            </div>
+            <button class="btn-contact">Reservar</button>
+          </div>
+        </div>
+
+        <div class="dir-card" style="border:2px dashed var(--border); background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px; min-height:240px;">
+          <div style="font-size:32px;">🏪</div>
+          <div style="font-size:15px; font-weight:500; color:var(--text-main);">¿Tienes un negocio con RNT?</div>
+          <div style="font-size:13px; color:var(--text-muted); max-width:220px; line-height:1.6;">Aparece en el directorio verificado de TuTour y llega a miles de turistas que buscan experiencias confiables.</div>
+          <button class="btn-contact" style="margin-top:4px;">Registrar negocio →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAPA DE SEGURIDAD ── -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<section class="map-section" id="mapa">
+  <span class="section-tag">Mapa de seguridad</span>
+  <h2>Conoce Bogotá <em>antes</em> de salir.</h2>
+  <div class="map-layout">
+    <div id="bogota-map"></div>
+    <div class="map-legend">
+      <h4>Niveles de seguridad por zona</h4>
+      <div class="legend-items">
+        <div class="legend-row">
+          <div class="legend-dot ld-green"></div>
+          <div>
+            <div class="legend-label">Zona segura</div>
+            <div class="legend-sub">Recomendada para turistas · Alta presencia institucional</div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot ld-yellow"></div>
+          <div>
+            <div class="legend-label">Precaución moderada</div>
+            <div class="legend-sub">Segura de día · Evitar de noche sin guía</div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot ld-orange"></div>
+          <div>
+            <div class="legend-label">Precaución alta</div>
+            <div class="legend-sub">Solo con guía local certificado · Sin objetos de valor</div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot ld-red"></div>
+          <div>
+            <div class="legend-label">No recomendado</div>
+            <div class="legend-sub">Evitar para turistas · Consultar antes con TuTour</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-alerts">
+        <div class="map-alert-title">⚠️ Alertas activas hoy</div>
+        <div class="malert">
+          <span class="malert-icon">🔴</span>
+          <div class="malert-text">
+            Av. Jiménez con Cra. 10 — Precaución por aglomeración nocturna
+            <span class="malert-time">Actualizado hace 2 horas</span>
+          </div>
+        </div>
+        <div class="malert">
+          <span class="malert-icon">🟠</span>
+          <div class="malert-text">
+            Portal Américas — Reporte de hurtos en zona de buses
+            <span class="malert-time">Actualizado hace 5 horas</span>
+          </div>
+        </div>
+        <div class="malert">
+          <span class="malert-icon">🟡</span>
+          <div class="malert-text">
+            Monserrate — Precaución en la subida a pie después de las 4pm
+            <span class="malert-time">Actualizado hace 1 día</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-tip">
+        <strong>Datos en tiempo real.</strong> Este mapa se actualiza constantemente con información del Instituto Distrital de Turismo, la Policía Nacional y reportes de la comunidad TuTour.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="cta">
+  <span class="section-tag" style="border-color:rgba(245,166,35,0.4); color:var(--amber-bright); background:rgba(245,166,35,0.1);">Descarga TuTour</span>
+  <h2>Bogotá te espera.<br/><em>Sin miedo.</em></h2>
+  <p class="cta-desc">Únete a los primeros turistas que viajan con confianza, respaldo institucional y conciencia ambiental.</p>
+  <div class="cta-btns">
+    <a href="#" class="app-store-btn">
+      <span class="asb-icon">🍎</span>
+      <span class="asb-text">
+        <span class="asb-top">Disponible en</span>
+        <span class="asb-bottom">App Store</span>
+      </span>
+    </a>
+    <a href="#" class="app-store-btn">
+      <span class="asb-icon">▶</span>
+      <span class="asb-text">
+        <span class="asb-top">Disponible en</span>
+        <span class="asb-bottom">Google Play</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">Tu<span>Tour</span></div>
+    <div class="footer-tagline">Bogotá segura, sostenible y auténtica.</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">Sobre nosotros</a></li>
+    <li><a href="#">Para negocios</a></li>
+    <li><a href="#">Contacto</a></li>
+    <li><a href="#">Política de privacidad</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 TuTour · ExpoAndes Grupo VI · Bogotá, Colombia</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ── Tab switching ──
+function switchTab(panel, btn) {
+  document.querySelectorAll('.dir-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dir-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + panel).classList.add('active');
+}
+function filterDir(btn) {
+  btn.closest('.dir-filters').querySelectorAll('.dir-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── Leaflet Safety Map ──
+const map = L.map('bogota-map', { zoomControl: true, scrollWheelZoom: false })
+              .setView([4.6486, -74.0850], 11);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors',
+  opacity: 0.55
+}).addTo(map);
+
+const zones = [
+  // [ name, lat, lng, radiusKm, level, desc ]
+  // VERDE – seguro
+  ['Usaquén',       4.7390, -74.0287, 2.8, 'green',  'Zona turística segura. Parque de Usaquén, gastronomía y mercado artesanal.'],
+  ['Chapinero',     4.6458, -74.0639, 2.0, 'green',  'Zona Rosa, Parque 93 y La Macarena. Muy recomendado para turistas.'],
+  ['Teusaquillo',   4.6378, -74.0912, 1.5, 'green',  'Barrio tranquilo con parques y cafés. Seguro de día y de noche.'],
+  ['Barrios Unidos',4.6686, -74.0863, 1.4, 'green',  'Zona residencial tranquila. Buena para moverse en ciclovía.'],
+  ['Suba Norte',    4.7750, -74.0750, 2.5, 'green',  'Zona norte y Chia. Segura, buena para cicloturismo.'],
+  // AMARILLO – precaución moderada
+  ['La Candelaria', 4.5977, -74.0730, 1.0, 'yellow', 'Centro histórico. Seguro de día para turistas, pero ojo con carteras y celulares.'],
+  ['Santafé',       4.6100, -74.0820, 1.2, 'yellow', 'Precaución nocturna. De día es asequible con guía.'],
+  ['Engativá',      4.7049, -74.1218, 2.2, 'yellow', 'Zona residencial. Precaución moderada, especialmente de noche.'],
+  ['Fontibón',      4.6750, -74.1450, 2.0, 'yellow', 'Cerca al aeropuerto. Precaución en zonas poco iluminadas.'],
+  ['Kennedy Norte', 4.6450, -74.1600, 1.8, 'yellow', 'Avenidas principales son seguras de día. Evitar calles secundarias de noche.'],
+  ['Puente Aranda', 4.6243, -74.1145, 1.5, 'yellow', 'Zona industrial y residencial. Precaución moderada.'],
+  ['Suba Sur',      4.7200, -74.1100, 1.8, 'yellow', 'Zona mixta. Seguir rutas recomendadas por TuTour.'],
+  // NARANJA – precaución alta
+  ['Los Mártires',  4.6053, -74.0937, 1.0, 'orange', 'Zona de alta actividad comercial informal. Solo ir con guía local certificado.'],
+  ['San Cristóbal', 4.5800, -74.0900, 2.0, 'orange', 'Precaución alta. Algunos sectores en mejora, consultar con TuTour antes.'],
+  ['Tunjuelito',    4.5681, -74.1309, 1.5, 'orange', 'Precaución alta. No recomendado sin acompañamiento local.'],
+  ['Bosa',          4.6174, -74.2024, 2.2, 'orange', 'Zona periférica. Precaución, especialmente en horas nocturnas.'],
+  ['Antonio Nariño',4.5871, -74.1131, 1.2, 'orange', 'Precaución alta. Solo en recorridos guiados.'],
+  ['Rafael Uribe',  4.5600, -74.1100, 2.0, 'orange', 'Precaución alta. Consultar condiciones actuales antes de visitar.'],
+  // ROJO – no recomendado
+  ['Ciudad Bolívar',4.5100, -74.1700, 3.2, 'red',    'No recomendado para turistas. Zona de alta complejidad social. Evitar.'],
+  ['Usme Sur',      4.4800, -74.1300, 2.8, 'red',    'No recomendado para turistas. Consultar con TuTour si es necesario visitar.'],
+  ['Kennedy Sur',   4.6050, -74.1900, 2.0, 'red',    'Sectores de alta precaución. Evitar para turistas sin guía especializado.'],
+];
+
+const colors = {
+  green:  { fill: '#2E7D52', stroke: '#1A4D2E', fillOpacity: 0.28 },
+  yellow: { fill: '#D4A50A', stroke: '#8A6800', fillOpacity: 0.28 },
+  orange: { fill: '#C96C10', stroke: '#7A4000', fillOpacity: 0.30 },
+  red:    { fill: '#C0392B', stroke: '#7B2220', fillOpacity: 0.34 },
+};
+
+const labelMap = {
+  green:  '✅ Zona segura',
+  yellow: '⚠️ Precaución moderada',
+  orange: '🟠 Precaución alta',
+  red:    '🔴 No recomendado',
+};
+
+zones.forEach(([name, lat, lng, r, level, desc]) => {
+  const c = colors[level];
+  L.circle([lat, lng], {
+    radius: r * 1000,
+    color: c.stroke,
+    fillColor: c.fill,
+    fillOpacity: c.fillOpacity,
+    weight: 1.5,
+  }).addTo(map).bindPopup(
+    `<strong style="font-family:'DM Sans',sans-serif;font-size:14px;">${name}</strong><br/>
+     <span style="font-size:12px;color:#555;display:block;margin:4px 0;">${labelMap[level]}</span>
+     <span style="font-size:12px;color:#333;line-height:1.5;">${desc}</span>`
+  );
+});
+</script>
+</body>
